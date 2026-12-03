@@ -2,10 +2,10 @@ import random
 import time
 
 FILAS = 5
-COLUMNAS = 15
+COLUMNAS = 30 
 
 def create_map():
-    mapa = [["." for _ in range(COLUMNAS)] for _ in range(FILAS)]
+    mapa = [["." for _ in range(COLUMNAS)] for _ in range(FILAS)]    
     return mapa
 
 
@@ -51,10 +51,10 @@ def validate_posi(f,c,posi):
 
     if fila_vecina >FILAS-1 or fila_vecina<0:
         return False
-
+    
     if columna_vecina >COLUMNAS-1 or columna_vecina <0:
         return False
-
+    
     return True
 
 def game_of_life(mapa, positions_to_see, stats):
@@ -65,7 +65,7 @@ def game_of_life(mapa, positions_to_see, stats):
 
     for f in range(len(mapa)):
         for c in range(len(mapa[0])):
-            cont_neighbors = 0
+            cont_neighbors = 0 
             celda_actual = mapa[f][c]
             state = 0
             if celda_actual != "█":
@@ -80,7 +80,7 @@ def game_of_life(mapa, positions_to_see, stats):
                         continue
             if cont_neighbors < 2:
                 state = 1
-
+            
             elif cont_neighbors == 3 and celda_actual != "█": #unico caso donde se completa
                 state=2
 
@@ -90,7 +90,7 @@ def game_of_life(mapa, positions_to_see, stats):
                 if celda_actual == "█":
                     cont_killed+=1
             else:
-                if state ==2:
+                if state ==2: 
                     aux_map[f][c] = "█"
                     cont_born+=1
                 elif celda_actual == "█":
@@ -103,7 +103,7 @@ def game_of_life(mapa, positions_to_see, stats):
         return aux_map, 1
     else:
         return aux_map, 0
-
+                
 
 
 def start():
@@ -129,7 +129,7 @@ def start():
     mapa = create_map()
     random_fill(mapa, stats)
     old_map = [fila[:] for fila in mapa] # para mostrar el antes y dsp
-
+    
     show_map(mapa)
 
     try:
@@ -142,11 +142,12 @@ def start():
 
             if iguales == 1:
                 print(f"The random generation last: {stats["iterations"]}")
+                break
     except KeyboardInterrupt as e:
         print("")
-
-
+        
+    
     show_summary(old_map, mapa)
-
+    
 
 start()
